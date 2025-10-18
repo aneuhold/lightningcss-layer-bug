@@ -1,0 +1,17 @@
+# Ignore node modules
+node_modules/
+
+# Ignore package manager lock files (we want to test with latest)
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

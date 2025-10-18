@@ -1,0 +1,22 @@
+{
+  "name": "lightningcss-layer-bug-repro",
+  "version": "1.0.0",
+  "description": "Minimal reproduction: Lightning CSS drops @import layer() information when analyzeDependencies is enabled",
+  "type": "module",
+  "main": "test.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "lightningcss",
+    "css",
+    "layer",
+    "import",
+    "bug"
+  ],
+  "author": "Anton G. Neuhold Jr",
+  "license": "MIT",
+  "dependencies": {
+    "lightningcss": "^1.30.2"
+  }
+}
