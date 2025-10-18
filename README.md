@@ -2,6 +2,10 @@
 
 This repository demonstrates a bug in Lightning CSS where `@import` layer information is lost when `analyzeDependencies` is enabled.
 
+This is referenced in the following issues:
+
+- https://github.com/parcel-bundler/lightningcss/issues/1074
+
 ## Bug Description
 
 When using Lightning CSS's `analyzeDependencies` option (required for bundlers), the `layer()` function information from `@import` rules is lost in the dependency metadata.
@@ -74,7 +78,7 @@ The test will show:
 
 ## Environment
 
-- **Lightning CSS**: v1.30.2 (also present in v1.0.0-alpha.62 used by Turbopack)
+- **Lightning CSS npm package**: v1.30.2 (Rust crate v1.0.0-alpha.68) - Turbopack (Next.js): Uses Rust crate v1.0.0-alpha.68
 - **Node.js**: v20+
 - **OS**: macOS/Linux/Windows
 
@@ -86,7 +90,7 @@ According to the [CSS Cascade 5 spec](https://www.w3.org/TR/css-cascade-5/#at-im
 @import <url> [layer | layer(<layer-name>)]? <media-query-list>?;
 ```
 
-The `layer()` function is valid CSS and should be preserved through all processing stages.
+The `layer()` function is valid CSS.
 
 ## Related Issues
 
