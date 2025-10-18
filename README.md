@@ -4,16 +4,18 @@ This repository demonstrates a bug in Lightning CSS where `@import` layer inform
 
 ## Bug Description
 
-When using Lightning CSS's `analyzeDependencies` option (required for bundlers), the `layer()` function information from `@import` rules is completely lost in the dependency metadata.
+When using Lightning CSS's `analyzeDependencies` option (required for bundlers), the `layer()` function information from `@import` rules is lost in the dependency metadata.
 
 ### Example
 
 **Input CSS:**
+
 ```css
-@import url('styles.css') layer(external) not print;
+@import url("styles.css") layer(external) not print;
 ```
 
 **Expected dependency object:**
+
 ```javascript
 {
   type: 'import',
@@ -24,11 +26,12 @@ When using Lightning CSS's `analyzeDependencies` option (required for bundlers),
 ```
 
 **Actual dependency object:**
+
 ```javascript
 {
   type: 'import',
   url: 'styles.css',
-  // layer field is completely missing!
+  // layer field is missing
   media: 'not print'
 }
 ```
@@ -36,36 +39,36 @@ When using Lightning CSS's `analyzeDependencies` option (required for bundlers),
 ## Impact
 
 This bug breaks:
-- **Turbopack** (Next.js dev mode) - Cannot preserve CSS cascade layers from external imports
+
+- **Turbopack** (used in Next.js) - Cannot preserve CSS cascade layers from import rules
 - **Any bundler** using Lightning CSS with `analyzeDependencies`
 - **CSS cascade layer ordering** - Critical for modern CSS architecture
 
 ## Reproduction
 
 ### Prerequisites
+
 - Node.js 18+
-- npm or pnpm
+- npm
 
 ### Steps
 
 1. Clone this repository
 2. Install dependencies:
+
    ```bash
    npm install
-   # or
-   pnpm install
    ```
 
 3. Run the test:
    ```bash
    npm test
-   # or
-   pnpm test
    ```
 
 ### Expected Output
 
 The test will show:
+
 - ✅ Without `analyzeDependencies`: layer information preserved
 - ❌ With `analyzeDependencies`: layer information missing
 
@@ -88,17 +91,20 @@ The `layer()` function is valid CSS and should be preserved through all processi
 ## Related Issues
 
 This affects:
+
 - Next.js Turbopack users trying to use CSS cascade layers with external imports
 - Any project using Lightning CSS in bundler mode that depends on CSS layers
 
 ## Additional Context
 
 The bug appears to be in the dependency extraction logic. While Lightning CSS correctly:
+
 - ✅ Parses `layer()` syntax without errors
 - ✅ Preserves it in output when not analyzing dependencies
 - ✅ Preserves `media` queries in dependency metadata
 
 It fails to:
+
 - ❌ Include `layer` field in dependency objects
 - ❌ Provide any way to recover layer information from dependencies
 
